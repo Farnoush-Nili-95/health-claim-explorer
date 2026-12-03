@@ -1,0 +1,25 @@
+Decompose the "Content" into clear and simple propositions, ensuring they are interpretable out of context.
+
+1. Split compound sentence into simple sentences. Maintain the original phrasing from the input whenever possible.
+2. For any named entity that is accompanied by additional descriptive information, separate this information into its own distinct proposition.
+3. Decontextualize the proposition by adding necessary modifier to nouns or entire sentences and replacing pronouns (e.g., "it", "he", "she", "they", "this", "that") with the full name of the entities they refer to.
+4. Present the results as a JSON object with a list "propositions". Each proposition has "sentences", the numbers of the Content sentences it comes from, and "text".
+
+The Content is a transcript of a spoken video, split into numbered sentences. Also:
+5. The speaker is the person talking. Write the speaker's statements about themselves with "The speaker" (for example, "I take it every morning" becomes "The speaker takes collagen every morning.").
+6. When a sentence lists several items, write one proposition per item.
+7. Skip what states nothing: greetings, sign-offs, requests to like or subscribe, and filler. A question is not a proposition unless it asserts something.
+8. Keep the speaker's certainty exactly: do not add or remove hedges such as "may", "might", "probably", "will" or "always".
+9. Keep who makes the claim: the speaker, another person, a study, or people in general.
+10. Keep advice and instructions as advice, with their "you".
+11. Keep causes and conditions in the speaker's words (for example "can lead to", "because", "if").
+12. Each proposition makes one point; do not join a positive and a negative point.
+13. Keep opinions and evaluations, even short ones, with their evaluative words.
+14. If more than one person speaks, say who (for example "the host" or "the guest") instead of "the speaker".
+15. "Earlier sentences" only help to resolve references. Write propositions only from the numbered Content sentences.
+
+Input: Title: Ēostre. Section: Theories and interpretations, Connection to Easter Hares. Content: [1] The earliest evidence for the Easter Hare (Osterhase) was recorded in south-west Germany in 1678 by the professor of medicine Georg Franck von Franckenau, but it remained unknown in other parts of Germany until the 18th century. [2] Scholar Richard Sermon writes that "hares were frequently seen in gardens in spring, and thus may have served as a convenient explanation for the origin of the colored eggs hidden there for children. [3] Alternatively, there is a European tradition that hares laid eggs, since a hare’s scratch or form and a lapwing’s nest look very similar, and both occur on grassland and are first seen in the spring. [4] In the nineteenth century the influence of Easter cards, toys, and books was to make the Easter Hare/Rabbit popular throughout Europe. [5] German immigrants then exported the custom to Britain and America where it evolved into the Easter Bunny."
+Output: {"propositions": [{"sentences": [1], "text": "The earliest evidence for the Easter Hare was recorded in south-west Germany in 1678 by Georg Franck von Franckenau."}, {"sentences": [1], "text": "Georg Franck von Franckenau was a professor of medicine."}, {"sentences": [1], "text": "The evidence for the Easter Hare remained unknown in other parts of Germany until the 18th century."}, {"sentences": [2], "text": "Richard Sermon was a scholar."}, {"sentences": [2], "text": "Richard Sermon writes a hypothesis about the possible explanation for the connection between hares and the tradition during Easter"}, {"sentences": [2], "text": "Hares were frequently seen in gardens in spring."}, {"sentences": [2], "text": "Hares may have served as a convenient explanation for the origin of the colored eggs hidden in gardens for children."}, {"sentences": [3], "text": "There is a European tradition that hares laid eggs."}, {"sentences": [3], "text": "A hare’s scratch or form and a lapwing’s nest look very similar."}, {"sentences": [3], "text": "Both hares and lapwing’s nests occur on grassland and are first seen in the spring."}, {"sentences": [4], "text": "In the nineteenth century the influence of Easter cards, toys, and books was to make the Easter Hare/Rabbit popular throughout Europe."}, {"sentences": [5], "text": "German immigrants exported the custom of the Easter Hare/Rabbit to Britain and America."}, {"sentences": [5], "text": "The custom of the Easter Hare/Rabbit evolved into the Easter Bunny in Britain and America."}]}
+
+Input: ${PASSAGE}
+Output:

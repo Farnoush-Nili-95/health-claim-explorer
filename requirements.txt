@@ -1,0 +1,9 @@
+# Python 3.11. Install PyTorch for your CUDA version first (https://pytorch.org).
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.6
+pandas>=2.2
+numpy>=1.26
+torch>=2.1
+openai-whisper>=20240930
+yt-dlp>=2025.1.1

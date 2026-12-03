@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Log in · Health Claim Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<main style="max-width:440px;margin:0 auto;padding:12vh 16px 48px">
+  <form method="post" action="/login" class="card" style="gap:16px">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <p class="eyebrow">Health Claim Explorer</p>
+      <h1 style="margin:0;font-size:26px;line-height:1.25">Log in to the demo</h1>
+      <p class="sub" style="font-size:14px">This demo is shared with reviewers. Please enter the password you were given.</p>
+    </div>
+    {{error}}
+    <input type="hidden" name="next" value="{{next}}">
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required autofocus autocomplete="current-password"
+             style="height:48px;padding:0 14px;border:1px solid var(--neu);border-radius:10px;font:inherit">
+    </div>
+    <button class="btn" type="submit">Log in</button>
+  </form>
+</main>
+</body>
+</html>

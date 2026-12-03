@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My set · Health Claim Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<main>
+  <section style="display:flex;flex-direction:column;gap:8px">
+    <p class="eyebrow">My set</p>
+    <h1>Your videos, claim by claim</h1>
+    <p class="lede" style="font-size:15px">The structured representation of the videos you added: every claim with its aspect, stance and six pragmatic dimensions. See what an average video in your set says, or compare the videos side by side. Each new video adds its claims; nothing else is recomputed.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="linkbtn" href="/" style="display:inline-flex;align-items:center;text-decoration:none;padding:0">Add more videos</a><span style="color:var(--line)">|</span><button class="linkbtn" type="button" id="new-set" style="padding:0">Start a new set</button></div>
+  </section>
+
+  <div id="notices" style="display:flex;flex-direction:column;gap:12px"></div>
+  <nav class="tabs" id="tabs" aria-label="Topic" hidden></nav>
+
+  <div id="content" hidden style="display:flex;flex-direction:column;gap:20px">
+    <div class="viewbar">
+      <div class="segmented" role="group" aria-label="View">
+        <button type="button" data-view="average" aria-pressed="true">Average of my videos</button>
+        <button type="button" data-view="compare" aria-pressed="false">Compare videos</button>
+      </div>
+      <p class="sub" id="view-note"></p>
+    </div>
+
+    <section class="tiles cards" id="tiles"></section>
+
+    <section class="card">
+      <div class="head"><div><h2 id="videos-title">Videos in this topic</h2><p class="sub" id="videos-sub"></p></div></div>
+      <div class="vchips" id="vchips"></div>
+    </section>
+
+    <section class="row" id="pair" style="align-items:flex-start">
+      <div class="card grow" id="aspects-card">
+        <div class="head">
+          <div><h2>Who talks about what</h2><p class="sub" id="aspect-sub"></p></div>
+          <div class="legend" id="aspect-legend">
+            <span><span class="dot Positive" style="border-radius:3px"></span>Positive</span>
+            <span><span class="dot Neutral" style="border-radius:3px"></span>Neutral</span>
+            <span><span class="dot Negative" style="border-radius:3px"></span>Negative</span>
+          </div>
+        </div>
+        <div class="tablebox" id="aspects-box"><div id="aspects"></div></div>
+        <p class="sub" id="unused"></p>
+      </div>
+      <div class="card side" id="profile-card" style="flex:1 1 400px">
+        <div class="head">
+          <div>
+            <h2>Pragmatic profile</h2>
+            <p style="margin:0;font-size:14px;font-weight:600;color:var(--accent-ink)" id="prof-name"></p>
+            <p class="sub" id="prof-sub"></p>
+          </div>
+          <button class="pill" type="button" id="all-aspects" hidden>All aspects</button>
+        </div>
+        <div id="profile" style="display:flex;flex-direction:column;gap:16px"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="head">
+        <div><h2 id="claims-title">Claims</h2><p class="sub" id="claims-sub"></p></div>
+      </div>
+      <div class="fbar" id="filters"></div>
+      <div class="clist" id="claims"></div>
+    </section>
+  </div>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/set.js"></script>
+</body>
+</html>

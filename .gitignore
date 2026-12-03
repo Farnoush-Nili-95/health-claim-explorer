@@ -1,0 +1,11 @@
+# Runtime data, results and anything private: never commit these.
+data/
+benchmark/
+eval/results/
+*.env
+*cookies*.txt
+site_password.txt
+site_secret
+__pycache__/
+*.pyc
+.DS_Store

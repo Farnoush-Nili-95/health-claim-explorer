@@ -1,0 +1,24 @@
+Review this text after full transcription of a video. The video is being evaluated ONLY for the following topic:
+${TOPIC}
+
+The input contains the video title, a transcript chunk, and its position among ALL chunks of the full transcript. For a long video you see only one chunk at a time. Decide only what THIS chunk supports; the program combines the judgments after every chunk has been checked.
+
+Return exactly these keys:
+{
+  "has_usable_text": "yes" or "no" or "uncertain",
+  "is_english": "yes" or "no" or "uncertain",
+  "is_relevant": "yes" or "no" or "uncertain",
+  "reason": "A brief explanation grounded in this transcript chunk.",
+  "evidence": "A short EXACT quote copied from this transcript chunk supporting relevance; otherwise an empty string."
+}
+
+Rules:
+- has_usable_text: yes for understandable linguistic content, including short meaningful utterances; no for empty/nonlinguistic text or clearly unusable output; uncertain for ambiguous transcription. Do not require complete grammatical sentences or a minimum number of claims. This is about usable text, not proof that audio contains no speech.
+- is_english: yes if the usable text is predominantly English; no if predominantly another language; uncertain if mixed without a clear primary language or too little evidence. Technical terms, names and short foreign quotations alone do not make English text non-English.
+- is_relevant: yes if the chunk actually discusses the topic, including explanations, experiences, opinions, questions, reviews, benefits, risks or comparisons. A passing keyword, a title alone, or unrelated use of an acronym is insufficient. A short but substantive discussion may be relevant; the entire video need not focus exclusively on the topic. No scientific correctness, stance, claim-count, or extra subtopic restriction is imposed.
+- If the chunk is clearly about something else, is_relevant can be no for this chunk. This does NOT mean that unseen chunks are off-topic.
+- If is_relevant is yes, evidence MUST be a nonempty exact substring of the transcript, never only from the title. Do not paraphrase it.
+- Use uncertain rather than guessing. The title is supporting context, never sufficient evidence by itself.
+
+INPUT JSON:
+${INPUT_JSON}

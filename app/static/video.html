@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video result · Health Claim Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<main>
+  <a href="/" style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:600;text-decoration:none" id="back"></a>
+  <div id="error"></div>
+
+  <section class="row" id="top" hidden>
+    <div class="card" style="flex:1 1 440px;padding:16px;gap:12px">
+      <div class="player-slot" id="player-slot">
+        <div class="player" id="player-box"><div id="player"></div>
+          <button type="button" class="mini-close" id="mini-close" aria-label="Close the small player">×</button>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div class="marks" id="marks"></div>
+        <div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--faint)">
+          <span class="mono" id="now">0:00</span><span>Marks show where each claim was said</span><span class="mono" id="dur"></span>
+        </div>
+      </div>
+    </div>
+    <div class="card grow" style="flex:999 1 520px">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <p class="eyebrow" id="kind">Result</p>
+        <h1 id="title" style="font-size:28px;line-height:1.25"></h1>
+      </div>
+      <div id="meta" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+      <div class="tiles" id="tiles"></div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <span style="font-size:13px;font-weight:600;color:var(--muted)">Stance</span>
+        <div id="stbar"></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center" id="actions"></div>
+      <p class="sub" id="note"></p>
+    </div>
+  </section>
+
+  <section class="row" id="middle" style="align-items:flex-start" hidden>
+    <div class="card grow" style="flex:999 1 600px">
+      <div class="head">
+        <div><h2>Multi-aspect timeline</h2><p class="sub">Each dot is one claim, placed at the moment it was said. Click a dot to open it and play from there.</p></div>
+        <div class="legend">
+          <span><span class="dot Positive"></span>Positive</span>
+          <span><span class="dot" style="background:#fff;border:2px solid var(--neu-ring)"></span>Neutral</span>
+          <span><span class="dot Negative"></span>Negative</span>
+        </div>
+      </div>
+      <div class="lanes" id="lanes"></div>
+      <div class="axis-ticks"><span></span><div class="tk" id="ticks"></div></div>
+    </div>
+    <div class="card side" style="flex:1 1 340px" id="detail" aria-live="polite"></div>
+  </section>
+
+  <section class="card" id="bottom" hidden>
+    <div class="head"><div><h2>All claims as tuples</h2><p class="sub">The same layout as Figure 1 in the paper. Click a row to play the video from where that claim was said; hover a code to see its full label.</p></div></div>
+    <div class="tablebox"><div class="table" id="table"></div></div>
+    <p class="codes-legend" id="legend"></p>
+  </section>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/video.js"></script>
+</body>
+</html>

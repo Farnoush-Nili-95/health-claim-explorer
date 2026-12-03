@@ -1,0 +1,18 @@
+{
+  "Collagen": {
+    "name": "Collagen supplementation",
+    "keywords": ["collagen peptides", "hydrolyzed collagen", "gelatin", "bovine collagen", "marine collagen", "glycine", "proline", "hydroxyproline", "amino acids", "whey protein", "elastin", "hyaluronic acid", "vitamin C", "bioavailability", "cartilage", "tendons", "osteoarthritis", "keratin"]
+  },
+  "Fasting": {
+    "name": "Intermittent fasting",
+    "keywords": ["intermittent fasting", "autophagy", "insulin sensitivity", "insulin resistance", "glycogen", "ketosis", "ketones", "gluconeogenesis", "ghrelin", "leptin", "cortisol", "mTOR", "AMPK", "human growth hormone", "electrolytes", "OMAD", "16:8", "time-restricted eating", "circadian rhythm"]
+  },
+  "Ozempic": {
+    "name": "Ozempic and other GLP-1 weight-loss medications",
+    "keywords": ["Ozempic", "Wegovy", "Mounjaro", "Zepbound", "Rybelsus", "Saxenda", "semaglutide", "tirzepatide", "liraglutide", "GLP-1", "GIP", "compounded semaglutide", "A1C", "insulin resistance", "gastroparesis", "pancreatitis", "ghrelin", "satiety", "Novo Nordisk", "Eli Lilly"]
+  },
+  "TRT": {
+    "name": "Testosterone Replacement Therapy (TRT)",
+    "keywords": ["testosterone", "testosterone cypionate", "testosterone enanthate", "estradiol", "estrogen", "aromatase inhibitor", "anastrozole", "hCG", "enclomiphene", "clomiphene", "HPTA", "LH", "FSH", "SHBG", "hematocrit", "PSA", "libido", "hypogonadism", "endocrinologist"]
+  }
+}

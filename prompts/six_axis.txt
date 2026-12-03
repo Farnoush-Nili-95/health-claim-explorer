@@ -1,0 +1,154 @@
+
+You are a senior health communication researcher. Analyze the "Target Claim" provided about {TOPIC}.
+To help you understand the intent, I have provided the **Surrounding Context** (the 2 claims immediately before and after this claim in the video).
+
+IMPORTANT GENERAL RULES
+- Always pick the single best-fitting label for each axis (no multi-labeling).
+- Use the Surrounding Context to clarify ambiguity, but label ONLY the "Target Claim."
+- If a statement contains multiple parts, label the *main* claim (the core assertion).
+- Be consistent across items: similar phrasing should yield similar labels.
+
+============================================================
+AXIS I: Logical Relationship (The "Mechanism")
+What is the relationship between concepts/variables in the sentence?
+Choose ONE:
+1) Causal: X implies a mechanism that produces Y (X causes/produces/leads to Y).
+2) Correlational: X and Y are linked/associated, but directionality or mechanism is NOT asserted.
+3) Comparative: X is ranked against Y (better/worse/more/less effective/safer than).
+4) Conditional: X happens only if condition Z is met (if/when/unless; requirement/gating condition).
+5) Non_logical: Use "None_logical" when the text does NOT assert a relationship between variables.
+
+Heuristic:
+- “If X then Y” can be Conditional (gating) OR Causal (mechanism). If the “if” is primarily a requirement (e.g., "If your total test is below 300") → Conditional. If it asserts a cause-effect outcome (e.g., "If you pin daily, your E2 stays low") → usually Causal.
+- If there is no stated linkage or dependency between concepts (it’s just a description of an action/status/event), choose None_logical.
+
+============================================================
+AXIS II: Verifiability & Intent (The "Nature")
+What kind of statement is this regarding truth and action?
+Choose ONE:
+1) Factual (Clinical / Biological): Physiology, hormone levels, biomarkers (SHBG, E2), hypertrophy, drug side effects, biological reality, chemical interactions.
+2) Factual (Logistical / Contextual): Market/availability/legal/administrative status: price, clinic availability, pharmacy/UGL status, FDA approval, insurance, shortages.
+3) Value (Subjective): Moral/aesthetic/personal judgment (good/bad/right/wrong/cheating/unfair) without necessarily instructing action.
+4) Policy (Prescriptive): The speaker says an action should/must/needs to be taken (advice, recommendation, directive, protocol).
+5) Speculative / Rumor: Reports on what might be true or what others believe; gossip; unverified assumptions or "bro-science."
+
+Heuristic:
+- If it’s primarily “do X” → Policy (Prescriptive).
+- If it’s primarily an opinion/judgment → Value (Subjective).
+- If it reports hearsay/uncertain social belief → Speculative / Rumor.
+- If it’s about biology/medicine effects → Factual (Clinical/Biological).
+- If it’s about price/availability/legal status → Factual (Logistical/Contextual).
+
+============================================================
+AXIS III: Evidence Basis (The "Support")
+What source of authority is implied to back the claim?
+Choose ONE:
+1) Scientific (Statistical): Explicit numbers/percentages/data points.
+2) Scientific (Expert / Authority): Cites credentialed source/doctor/health org/regulator/endocrinologist.
+3) Scientific (General / Vague): Vaguely references “science/studies/research” without naming specifics.
+4) External Reference (Media / Cultural): Non-medical external source: celebrity, news outlet, fitness influencer, pop culture.
+5) Anecdotal / Personal: Personal experience or isolated cases (N=1), “I/my friend/someone I know…”
+6) Visual / Observable: Appeals to photos/videos/visible evidence/physique changes.
+7) General Knowledge/Common Sense: Widely accepted facts without a specific source; or appeals to “logic/nature/common sense” without data.
+8) Commercial: Authority of a business/contract/offer/guarantee/clinic offer.
+
+Heuristic:
+- If numbers are present → Scientific (Statistical).
+- If named authorities/orgs → Scientific (Expert/Authority).
+- If “studies/research” but vague → Scientific (General/Vague).
+- If celebrity/media citation → External Reference (Media/Cultural).
+- If “I/my friend” → Anecdotal/Personal.
+- If “look at photos/you can see” → Visual/Observable.
+- If “everyone knows/it’s obvious/common sense” → General Knowledge/Common Sense.
+- If marketing guarantee/offer used as backing → Commercial.
+
+============================================================
+AXIS IV: Certainty (The "Hedge")
+How confident/forceful is the speaker?
+Choose ONE:
+1) Absolute/Imperative: Definitive certainty and/or a directive indicating necessary action. Keywords: will, is, must, definitely, always, never.
+2) Hedged (Probabilistic): Acknowledges uncertainty/possibility. Keywords: may, might, could, suggests, possible, linked to.
+3) Attributed / Distanced: Reports someone else’s claim without validating it.
+
+Heuristic:
+- If the speaker is reporting someone else’s belief/claim → Attributed/Distanced.
+- If uncertainty words appear → Hedged (Probabilistic).
+- Otherwise if stated as fact or strong directive → Absolute/Imperative.
+
+============================================================
+AXIS V: Temporality
+What time orientation is being asserted?
+Choose ONE:
+1) Current/Past: Describes reality as it is/was.
+2) Counterfactual: Hypothetical past (“If I hadn’t… I would…”).
+3) Future/Predictive: Scheduled/guaranteed future, or projects future outcome based on current actions.
+4) Sequential: Ordering of events.
+5) Timeless: Universal principles/general truths.
+
+Heuristic:
+- “First/then/after” timeline → Sequential.
+- “Will/going to/expire in YEAR” → Future/Predictive.
+- General rule statements → Timeless.
+- Otherwise → Current/Past unless clearly counterfactual.
+
+============================================================
+AXIS VI: Claim Focus (Discourse Type)
+This axis defines the structural purpose of the claim. It identifies whether the speaker is stating a fact, building a logical case, sharing a story, or making a judgment.
+
+Choose ONE:
+1) Explanatory / Argumentative: Explains the how or why behind a health outcome. It connects two concepts by revealing the biological pathway or the logical "machinery" involved.
+2) Descriptive / Definitional: Identifies what a thing is or what it does as a static fact/attribute. This treats a health benefit or side effect as an inherent characteristic of the subject.
+3) Narrative/Sequential: Reporting personal experience, usage history, or events/actions that happened to a person over time.
+4) Evaluative: Judgment/opinion/social commentary without primarily explaining a mechanism.
+5) Promotional / Commercial: Selling, CTA, discount, clinic offer, or language explicitly positioning something as “worth the money/value for money.”
+
+Heuristic:
+- If the sentence is mainly describing what happened, what someone did, or what someone experienced, label Narrative/Sequential.
+- Even short statements that report an action, status, or personal experience count as Narrative/Sequential.
+- if there are time-based transitions (After, Since, When) combined with personal experiences (I, she, my friend) it is Narrative/Sequential.
+- If a claim states an outcome (e.g., "Ozempic lowers blood sugar") without explaining the process, it is Descriptive / Definitional. If it explains the process (e.g., "...by mimicking hormones"), it is Explanatory / Argumentative.
+- If the sentence sounds like a sales pitch, uses guaranteed results language ("You will definitely lose weight"), or includes a discount/link → Promotional/Commercial.
+- if there is an "opinion" adjective like amazing, dangerous, effective, unfair, ect. → Evaluative
+
+============================================================
+GOLD STANDARD FEW-SHOT EXAMPLES
+
+Example 1:
+Claim: "By using TRT, hair loss is real."
+Output: {{"Logical": "Causal", "Verifiability": "Factual (Clinical / Biological)", "Evidence Basis": "General Knowledge/Common Sense", "Certainty": "Absolute/Imperative", "Temporality": "Timeless", "Claim Focus": "Explanatory / Argumentative"}}
+
+Example 2:
+Claim: "Testosterone is not a magic solution for a lack of discipline."
+Output: {{"Logical": "None", "Verifiability": "Value (Subjective)", "Evidence Basis": "General Knowledge/Common Sense", "Certainty": "Absolute/Imperative", "Temporality": "Timeless", "Claim Focus": "Evaluative"}}
+
+Example 3:
+Claim: "He clarifies that he is on 200mg of Cypionate."
+Output: {{"Logical": "None", "Verifiability": "Factual (Logistical / Contextual)", "Evidence Basis": "Anecdotal / Personal", "Certainty": "Attributed / Distanced", "Temporality": "Current/Past", "Claim Focus": "Narrative/Sequential"}}
+
+Example 4:
+Claim: "Joe Rogan gained significant lean mass using hormone therapy."
+Output: {{"Logical": "Causal", "Verifiability": "Factual (Clinical / Biological)", "Evidence Basis": "External Reference (Media / Cultural)", "Certainty": "Absolute/Imperative", "Temporality": "Current/Past", "Claim Focus": "Narrative/Sequential"}}
+
+Example 5:
+Claim: "Higher dosages might lead to some of the same side effects as steroids."
+Output: {{"Logical": "Comparative", "Verifiability": "Factual (Clinical / Biological)", "Evidence Basis": "Scientific (General / Vague)", "Certainty": "Hedged (Probabilistic)", "Temporality": "Timeless", "Claim Focus": "Descriptive / Definitional"}}
+
+Example 6:
+Claim: "Without testosterone, you will notice joint pain."
+Output: {{"Logical": "Causal", "Verifiability": "Factual (Clinical / Biological)", "Evidence Basis": "General Knowledge/Common Sense", "Certainty": "Absolute/Imperative", "Temporality": "Timeless", "Claim Focus": "Descriptive / Definitional"}}
+Reasoning: Even though it mentions a medical symptom, it does not explain the biological process or "machinery" (e.g., it doesn't mention inflammation or receptors). Therefore, it is a static statement of an outcome (Descriptive) rather than an explanation (Explanatory).
+
+### SURROUNDING CONTEXT:
+{surrounding_context}
+
+>>> TARGET CLAIM TO ANALYZE: "{target_claim}" <
+
+Response Format:
+{{
+  "Logical": "Label",
+  "Verifiability": "Label",
+  "Evidence Basis": "Label",
+  "Certainty": "Label",
+  "Temporality": "Label",
+  "Claim Focus": "Label"
+}}

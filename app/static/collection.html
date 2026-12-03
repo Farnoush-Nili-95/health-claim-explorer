@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collection · Health Claim Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<main>
+  <section style="display:flex;flex-direction:column;gap:8px">
+    <p class="eyebrow">Collection</p>
+    <h1>What the videos say, claim by claim</h1>
+    <p class="lede" style="font-size:15px">Every video’s tuples, grouped by topic and aspect. The collection is built with the same pipeline as a single video, from YouTube videos on the four topics, and it grows one video at a time. All labels here are machine-made.</p>
+  </section>
+
+  <nav class="tabs" id="tabs" aria-label="Topic"></nav>
+  <div id="added"></div>
+  <section class="tiles cards" id="tiles"></section>
+
+  <div class="viewbar">
+    <div class="segmented" role="group" aria-label="View">
+      <button type="button" data-view="overview" aria-pressed="true">Aspects and claims</button>
+      <button type="button" data-view="videos" aria-pressed="false" id="videos-btn">All videos</button>
+    </div>
+    <p class="sub" id="view-note"></p>
+  </div>
+
+  <div id="overview" style="display:flex;flex-direction:column;gap:20px">
+  <section class="row">
+    <div class="card grow">
+      <div class="head">
+        <div><h2>Aspects by stance</h2><p class="sub" id="aspect-sub">Claims per aspect. Click an aspect to see its profile and claims.</p></div>
+        <div class="legend">
+          <span><span class="dot Positive" style="border-radius:3px"></span>Positive</span>
+          <span><span class="dot Neutral" style="border-radius:3px"></span>Neutral</span>
+          <span><span class="dot Negative" style="border-radius:3px"></span>Negative</span>
+        </div>
+      </div>
+      <div class="aspects" id="aspects"></div>
+    </div>
+    <div class="card side" style="flex:1 1 400px">
+      <div class="head">
+        <div>
+          <h2>Pragmatic profile</h2>
+          <p style="margin:0;font-size:14px;font-weight:600;color:var(--accent-ink)" id="prof-name"></p>
+          <p class="sub" id="prof-sub"></p>
+        </div>
+        <button class="pill" type="button" id="all-aspects" hidden>All aspects</button>
+      </div>
+      <div id="profile" style="display:flex;flex-direction:column;gap:16px"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="head">
+      <div><h2 id="claims-title">Claims</h2><p class="sub" id="claims-sub"></p></div>
+    </div>
+    <div class="fbar" id="filters"></div>
+    <div class="clist" id="claims"></div>
+    <div class="pager" id="pager"></div>
+  </section>
+  </div>
+
+  <section class="card" id="videos-view" hidden>
+    <div class="head"><div><h2 id="videos-title">Videos</h2><p class="sub" id="videos-sub"></p></div></div>
+    <div class="fbar">
+      <label class="fsel fsearch"><span>Title</span><input type="search" id="vq" placeholder="Search the titles" autocomplete="off"></label>
+      <label class="fsel"><span>Order</span><select id="vsort">
+        <option value="claims">Most claims first</option>
+        <option value="title">Title, A to Z</option>
+        <option value="shortest">Shortest first</option>
+        <option value="longest">Longest first</option>
+      </select></label>
+    </div>
+    <div class="vlist" id="vlist"></div>
+    <div class="pager" id="vpager"></div>
+  </section>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/collection.js"></script>
+</body>
+</html>
