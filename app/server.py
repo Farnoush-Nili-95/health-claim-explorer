@@ -30,7 +30,7 @@ from pipeline.taxonomy import (AXES, AXIS_KEYS, STANCES, TOPIC_NAMES, TOPICS, as
                                aspects)
 
 STATIC = Path(__file__).resolve().parent / 'static'
-app = FastAPI(title='Health Claim Explorer demo')
+app = FastAPI(title='ClaimWorkbench')
 app.mount('/static', StaticFiles(directory=STATIC), name='static')
 store.init()
 

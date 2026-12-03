@@ -21,7 +21,7 @@ function pct(t) {
 function renderTop() {
   const s = V.stats || {};
   const topicAspects = TAX.topics.find(t => t.key === V.topic).aspects.length;
-  document.title = `${V.title || V.video_id} · Health Claim Explorer`;
+  document.title = `${V.title || V.video_id} · ClaimWorkbench`;
   $('#kind').textContent = V.origin === 'live' ? 'Result · analyzed live' : 'Result · from the collection';
   $('#title').textContent = V.title || V.video_id;
   $('#meta').innerHTML = [

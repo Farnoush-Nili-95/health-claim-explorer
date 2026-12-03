@@ -1,6 +1,8 @@
-# Health Claim Explorer
+# ClaimWorkbench
 
-Health Claim Explorer turns YouTube health videos into a structured, claim-level
+**Automated annotation and organization of claims in health videos.**
+
+ClaimWorkbench turns YouTube health videos into a structured, claim-level
 representation. Every claim in a video becomes a tuple
 
 > (claim, aspect, stance, six pragmatic axes)

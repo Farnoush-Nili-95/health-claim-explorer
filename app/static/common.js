@@ -145,7 +145,7 @@ function header(active) {
     `<a href="${href}"${active === key ? ' aria-current="page"' : ''}>${label}</a>`;
   document.body.insertAdjacentHTML('afterbegin', `
     <header class="top"><div class="top-in">
-      <a class="brand" href="/">${ICON.logo}Health Claim Explorer</a>
+      <a class="brand" href="/">${ICON.logo}ClaimWorkbench</a>
       <nav class="nav" aria-label="Main">
         ${link('/', 'Analyze videos', 'analyze')}
         ${link('/set', `My set${n ? ` <span class="count">${n}</span>` : ''}`, 'set')}
